@@ -43,6 +43,10 @@ class DbmlParserTest : ParsingTestCase("", "dbml", DbmlParserDefinition()) {
         doTest(true)
     }
 
+    fun testIndexTypes() {
+        doTest(true, true)
+    }
+
     fun testChecks() {
         doTest(true, true)
     }
