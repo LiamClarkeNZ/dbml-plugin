@@ -1,0 +1,14 @@
+Table documents {
+  id integer
+  title varchar
+  body text
+  tags text
+
+  indexes {
+    id [type: btree]
+    title [type: hash]
+    body [type: gin, name: 'idx_documents_body_gin']
+    (title, tags) [type: gist]
+    tags [type: brin, note: 'block range index']
+  }
+}

@@ -172,7 +172,8 @@ private index_pk_setting ::= PK
 private index_primary_key_setting ::= PRIMARY KEY
 private index_unique_setting ::= UNIQUE
 private index_name_setting ::= NAME COLON string_literal_
-private index_type_setting ::= TYPE COLON (BTREE | HASH)
+// Any identifier: the official parser (@dbml/core) accepts any index type (gin, gist, brin, ...) and exports it as USING <TYPE>.
+private index_type_setting ::= TYPE COLON identifier_
 private index_note_setting ::= NOTE COLON string_literal_
 
 // === Checks ===
